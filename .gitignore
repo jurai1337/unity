@@ -1,0 +1,24 @@
+# Ignore everything by default
+*
+
+# Keep Git internals
+!.gitignore
+!.gitattributes
+
+# Allow Unity project basics (text only)
+!Packages/
+!Packages/manifest.json
+!Packages/packages-lock.json
+!ProjectSettings/
+!ProjectSettings/ProjectVersion.txt
+
+# Allow scripts & editor tools only (text)
+!Assets/
+Assets/**          # (ignored again below)
+!Assets/Scripts/**
+!Assets/Editor/**
+!Assets/Configs/**      # only if text-based ScriptableObjects; otherwise remove
+!Assets/Resources/Configs/**
+
+# Re-ignore everything else under Assets (prevents art/assets)
+Assets/**/*
