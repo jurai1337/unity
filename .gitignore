@@ -1,24 +1,30 @@
-# Ignore everything by default
-*
+# --- Unity generated (never commit) ---
+[Ll]ibrary/
+[Tt]emp/
+[Bb]uild/
+[Bb]uilds/
+[Oo]bj/
+UserSettings/
+Logs/
+MemoryCaptures/
+*.csproj
+*.sln
+.vs/
+.vscode/
+.idea/
 
-# Keep Git internals
-!.gitignore
-!.gitattributes
-
-# Allow Unity project basics (text only)
+# --- Keep Packages & minimal ProjectSettings (so Unity opens) ---
 !Packages/
 !Packages/manifest.json
 !Packages/packages-lock.json
 !ProjectSettings/
 !ProjectSettings/ProjectVersion.txt
 
-# Allow scripts & editor tools only (text)
-!Assets/
-Assets/**          # (ignored again below)
-!Assets/Scripts/**
-!Assets/Editor/**
-!Assets/Configs/**      # only if text-based ScriptableObjects; otherwise remove
-!Assets/Resources/Configs/**
+# --- Scripts-only allowlist inside Assets ---
+# Ignore everything under Assets by default...
+Assets/**
 
-# Re-ignore everything else under Assets (prevents art/assets)
-Assets/**/*
+# ...but keep your code folders:
+!Assets/_Scripts/**
+!Assets/Editor/**
+# (Add more allowlines if you have other code-only folders)
